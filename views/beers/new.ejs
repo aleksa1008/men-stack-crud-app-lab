@@ -1,25 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What's your favorite beer</title>
-</head>
-<body>
-  <h1>What's your favorite beer</h1>
-  <form action="/beers" method="POST">
-    <label for="name">Name of the beer:</label>
-    <input type="text" name="name" id="name" required />
-    <br><br>
-    <label for="hasAlcohol">
-      <input type="checkbox" name="hasAlcohol" id="hasAlcohol" checked />
-      Contains alcohol
-    </label>
-    <br><br>
-    
-    <button type="submit">Add Beer</button>
-  </form>
-  <br>
-  <a href="/">Back to home</a>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+    <title>What's your favorite beer</title>
+  </head>
+  <body>
+    <h1>What's your favorite beer</h1>
+    <form action="/beers" method="POST">
+      <label for="name">Name of the beer:</label>
+      <input type="text" name="name" id="name" required>
+      <label for="hasAlcohol">
+        <input type="checkbox" name="hasAlcohol" id="hasAlcohol" checked>
+        Contains alcohol
+      </label>
+      <br />
+      <button type="submit">Add Beer</button>
+    </form>
+    <br />
+    <a href="/">Back to home</a>
+  </body>
 </html>

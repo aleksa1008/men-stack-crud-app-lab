@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheet/style.css">
   <title>List of beers</title>
 </head>
 <body>
@@ -11,12 +12,14 @@
 <ul>
   <% for (const beer of beers) { %>
     <li>
-      <%= beer.name %> - <%= beer.hasAlcohol ? "Alcoholic" : "Non-alcoholic" %>
-      <a href="/beers/<%= beer._id %>/edit">Edit</a>
-      <form action="/beers/<%= beer._id %>/delete" method="POST" style="display:inline;">
-        <button type="submit">Delete</button>
-      </form>
-    </li>
+  <%= beer.name %> - <%= beer.hasAlcohol ? "Alcoholic" : "Non-alcoholic" %></li>
+  <div class="actions">
+    <a href="/beers/<%= beer._id %>/edit">Edit</a>
+    <form action="/beers/<%= beer._id %>?_method=DELETE" method="POST" class="inline-delete-form">
+      <button type="submit">Delete</button>
+    </form>
+  </div>
+</li>
   <% } %>
 </ul>
 

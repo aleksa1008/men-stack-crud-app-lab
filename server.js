@@ -2,11 +2,15 @@ const express = require("express");
 const mongoose = require("mongoose");
 const Beer = require("./models/beer.js");
 const dotenv = require("dotenv");
+const methodOverride = require("method-override");
+
 dotenv.config();
 const app = express();
 
-app.use(express.urlencoded({ extended: true }));
-
+app.use(express.urlencoded({ extended: false }));
+app.use(methodOverride("_method"));
+const path = require("path");
+app.use(express.static(path.join(__dirname, "public")));
 mongoose.connect(process.env.MONGODB_URI);
 
 mongoose.connection.on("connected", () => {
@@ -17,6 +21,10 @@ app.get("/", (req, res) => {
   res.render("index.ejs");
 });
 
+app.get("/beers", (req, res) => {
+  res.render("beers/new.ejs");
+});
+
 app.post("/beers", async (req, res) => {
   const newBeer = new Beer({
     name: req.body.name,
@@ -24,10 +32,6 @@ app.post("/beers", async (req, res) => {
   });
   await newBeer.save();
   res.redirect("/beers/list");
-});
-
-app.get("/beers", (req, res) => {
-  res.render("beers/new.ejs");
 });
 
 app.get("/beers/list", async (req, res) => {
@@ -40,7 +44,7 @@ app.get("/beers/:id/edit", async (req, res) => {
   res.render("beers/edit.ejs", { beer });
 });
 
-app.post("/beers/:id/update", async (req, res) => {
+app.put("/beers/:id", async (req, res) => {
   const { name, hasAlcohol } = req.body;
   await Beer.findByIdAndUpdate(req.params.id, {
     name,
@@ -49,7 +53,7 @@ app.post("/beers/:id/update", async (req, res) => {
   res.redirect("/beers/list");
 });
 
-app.post("/beers/:id/delete", async (req, res) => {
+app.delete("/beers/:id", async (req, res) => {
   await Beer.findByIdAndDelete(req.params.id);
   res.redirect("/beers/list");
 });

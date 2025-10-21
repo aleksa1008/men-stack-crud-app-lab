@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edit Beer</title>
-</head>
-<body>
-  <h1>Edit Beer</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/stylesheet/style.css" />
+    <title>Edit Beer</title>
+  </head>
+  <body>
+    <h1>Edit Beer</h1>
 
-  <form action="/beers/<%= beer._id %>/update" method="POST">
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" value="<%= beer.name %>" required>
+    <form
+      action="/beers/<%= beer._id %>?_method=PUT" method="POST"  display="inline">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" value="<%= beer.name %>" required >
 
-    <label for="hasAlcohol">
-      <input type="checkbox" id="hasAlcohol" name="hasAlcohol" <%= beer.hasAlcohol ? "checked" : "" %>>
-      Contains alcohol
-    </label>
+      <label for="hasAlcohol">
+        <input type="checkbox" id="hasAlcohol" name="hasAlcohol" <%=
+        beer.hasAlcohol ? "checked" : "" %> > Contains alcohol
+      </label>
 
-    <button type="submit">Update Beer</button>
-  </form>
-
-  <a href="/beers/list">Back to list</a>
-</body>
+      <button type="submit">Update Beer</button>
+    </form>
+    <p><a href="/beers/list">← Back to list</a></p>
+  </body>
 </html>
